@@ -4,11 +4,21 @@
   "date": "07-12-2025",
   "location": "RTHS",
   "game_title": "ReefScape",
+  "stream": {
+    "url": "https://youtu.be/GdWHozYs5Jw",
+    "start_time": "2025-07-12T10:00:00"
+  },
   "teams": [
-    {"rank": 1, "team_number": "73", "name": "Mildstang", "record": "5-1-0", "ranked_points": 20}
+    {"rank": 1, "team_number": "73", "name": "Mildstang", "record": "5-1-0", "ranked_points": 20},
+    {"rank": null, "team_number": "99", "name": "Team with unknown standing", "record": null, "ranked_points": null}
   ],
   "matches": [
-    {"match_id": "Q1", "video_link": "https://youtu.be/GdWHozYs5Jw?t=2898", "red_alliance": ["98", "40", "39"], "blue_alliance": ["74", "103", "97"], "score_red": 21, "score_blue": 19}
+    {"match_id": "Q1", "time": null, "video_link": "https://youtu.be/GdWHozYs5Jw?t=2898", "red_alliance": ["98", "40", "39"], "blue_alliance": ["74", "103", "97"], "score_red": 21, "score_blue": 19},
+    {"match_id": "Q2", "time": "2025-07-12T10:59:00", "video_link": null, "red_alliance": ["73", "83", "96"], "blue_alliance": ["25", "92", "67"], "score_red": 71, "score_blue": 11},
+    {"match_id": "Q3", "time": null, "video_link": null, "red_alliance": [], "blue_alliance": [], "score_red": null, "score_blue": null}
+  ],
+  "media_gallery": [
+    {"type": "youtube", "url": "https://youtu.be/XnWqzhm5Kfc", "title": "49 - Squidiglets Reveal"}
   ],
   "awards_html": [
     "<div class=\"bg-white card rounded-xl p-8\">",
@@ -19,7 +29,7 @@
     "        <div><h3 class=\"text-lg font-semibold accent-text\">COMPLEXITY AWARD</h3><p class=\"text-gray-700\">– The Box Trash (43)</p></div>",
     "        <div><h3 class=\"text-lg font-semibold accent-text\">ROBOT REVEAL</h3><p class=\"text-gray-700\">– CATalytic (67)</p></div>",
     "        <div><h3 class=\"text-lg font-semibold accent-text\">The Engineering Inspiration Award</h3><p class=\"text-gray-700\">– Mildstang (73)</p></div>",
-    "        <div><h3 class=\"text-lg font-semibold accent-text\">MEMEPACKT</h3><p class=\"text-gray-700\">– Aristocratic Armadillos (100)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">MEMEPACT</h3><p class=\"text-gray-700\">– Aristocratic Armadillos (100)</p></div>",
     "        <div class=\"pt-4 border-t border-gray-200\">",
     "            <h3 class=\"text-lg font-semibold accent-text\">HONORABLE MENTIONS</h3>",
     "            <p class=\"text-gray-700\">– Burn Bestied (98)</p>",

@@ -184,6 +184,38 @@
             setupModal();
         });
 
+        // Tabs that exist on this page, and the placeholder shown for data that was not recorded
+        const TAB_NAMES = ['robots', 'matches', 'awards', 'media'];
+        const UNKNOWN = '–';
+
+        /**
+         * Parses an event date stored as "MM-DD-YYYY" (or ISO "YYYY-MM-DD") into a UTC Date.
+         * Returns null if the string is not a valid date.
+         */
+        function parseEventDate(str) {
+            if (typeof str !== 'string') return null;
+            let y, m, d;
+            let parts = str.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+            if (parts) {
+                [m, d, y] = parts.slice(1).map(Number);
+            } else if ((parts = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) {
+                [y, m, d] = parts.slice(1).map(Number);
+            } else {
+                return null;
+            }
+            const date = new Date(Date.UTC(y, m - 1, d));
+            // Reject overflowed values such as month 13 or day 32
+            if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+            return date;
+        }
+
+        /** Formats an event date for display, falling back to the raw string. */
+        function formatEventDate(str) {
+            const date = parseEventDate(str);
+            if (!date) return str || 'N/A';
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+        }
+
         /**
          * Fetches event data from a JSON file specified by the URL parameter 'event'.
          * Defaults to a specific file if the parameter is missing.
@@ -194,21 +226,20 @@
             const eventId = urlParams.get('event');
             const tabId = urlParams.get('tab');
 
-            // Set the initial tab from the URL, or default to 'robots'
-            showTab(tabId || 'robots'); 
+            // Set the initial tab from the URL, or default to 'robots' (also for unknown tab names)
+            showTab(TAB_NAMES.includes(tabId) ? tabId : 'robots');
 
             // 2. Determine the JSON file path dynamically
-            let jsonFilePath;
-            
-            if (eventId) {
-                jsonFilePath = `./events/${eventId}/event_data.json`;
-                console.log(`Loading data for event ID: ${eventId} from path: ${jsonFilePath}`);
-            } else {
-                // Default path if no 'event' parameter is provided (e.g., when viewing the page directly)
-                //jsonFilePath = './event_2025_championship.json';
-                console.warn(`No 'event' parameter in URL. Loading default file: ${jsonFilePath}`);
+            if (!eventId) {
+                document.getElementById('event-name').textContent = 'No Event Selected';
+                document.getElementById('game-title').textContent = 'Pick an event from the list of all events.';
+                document.getElementById('event-date').textContent = '';
+                document.getElementById('event-location').textContent = '';
+                return;
             }
-            
+
+            const jsonFilePath = `./events/${encodeURIComponent(eventId)}/event_data.json`;
+
             try {
                 // 3. Fetch the JSON file from the repository
                 const response = await fetch(jsonFilePath);
@@ -229,7 +260,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 accent-text" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                     </svg>
-                    ${data.date || 'N/A'}
+                    ${formatEventDate(data.date)}
                 `;
                 document.getElementById('event-location').innerHTML = `
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 accent-text" viewBox="0 0 20 20" fill="currentColor">
@@ -248,7 +279,7 @@
                     
                     const rankCell = row.insertCell();
                     rankCell.className = 'px-6 py-4 text-center font-bold';
-                    rankCell.textContent = robot.rank;
+                    rankCell.textContent = robot.rank ?? UNKNOWN;
 
                     const teamCell = row.insertCell();
                     teamCell.className = 'px-6 py-4 text-center';
@@ -259,7 +290,7 @@
 
                     const recordCell = row.insertCell();
                     recordCell.className = 'px-6 py-4 text-center';
-                    recordCell.textContent = robot.record;
+                    recordCell.textContent = robot.record ?? UNKNOWN;
 
                     const rankedScoreCell = row.insertCell();
                     rankedScoreCell.className = 'px-6 py-4 text-center';
@@ -273,10 +304,11 @@
                         }
                     }
                     
-                    // Calculate and display the ranked score
-                    const rankedScore = matchesPlayed > 0 
-                        ? (robot.ranked_points / matchesPlayed).toFixed(2) 
-                        : '0.00';
+                    // Calculate and display the ranked score; unknown if ranking points
+                    // were not recorded or the team played no qualification matches
+                    const rankedScore = typeof robot.ranked_points === 'number' && matchesPlayed > 0
+                        ? (robot.ranked_points / matchesPlayed).toFixed(2)
+                        : UNKNOWN;
                     rankedScoreCell.textContent = rankedScore;
 
                     // Create and populate the image cell
@@ -337,22 +369,22 @@
                     // Teams (e.g., "123A vs 456X")
                     const redAllianceCell = row.insertCell();
                     redAllianceCell.className = 'px-6 py-4 text-center bg-red-50';
-                    redAllianceCell.textContent = match.red_alliance.join(' - ');
+                    redAllianceCell.textContent = (match.red_alliance || []).join(' - ') || UNKNOWN;
 
                     // Teams (e.g., "123A vs 456X")
                     const blueAllianceCell = row.insertCell();
                     blueAllianceCell.className = 'px-6 py-4 text-center bg-blue-50';
-                    blueAllianceCell.textContent = match.blue_alliance.join(' - ');
+                    blueAllianceCell.textContent = (match.blue_alliance || []).join(' - ') || UNKNOWN;
 
                     // Red Score
                     const redScoreCell = row.insertCell();
                     redScoreCell.className = 'px-3 py-4 text-center bg-red-100 font-bold';
-                    redScoreCell.textContent = match.score_red;
+                    redScoreCell.textContent = match.score_red ?? UNKNOWN;
                     
                     // Blue Score
                     const blueScoreCell = row.insertCell();
                     blueScoreCell.className = 'px-3 py-4 text-center bg-blue-100 font-bold';
-                    blueScoreCell.textContent = match.score_blue;
+                    blueScoreCell.textContent = match.score_blue ?? UNKNOWN;
 
                     // Winner with conditional styling
                     const winnerCell = row.insertCell();
@@ -361,7 +393,11 @@
                     let outcomeText = '';
                     let outcomeColorClass = '';
 
-                    if (match.score_red > match.score_blue) {
+                    if (typeof match.score_red !== 'number' || typeof match.score_blue !== 'number') {
+                        // Score was not recorded, so the outcome is unknown rather than a tie
+                        outcomeText = UNKNOWN;
+                        outcomeColorClass = 'text-gray-400';
+                    } else if (match.score_red > match.score_blue) {
                         outcomeText = 'Red Win';
                         outcomeColorClass = 'text-red-600';
                     } else if (match.score_blue > match.score_red) {
@@ -519,6 +555,8 @@
          * @param {string} tabName - The name of the tab to show (e.g., 'robots', 'matches').
          */
         function showTab(tabName) {
+            if (!TAB_NAMES.includes(tabName)) tabName = 'robots';
+
             // Hide all tab content panes
             document.querySelectorAll('.tab-pane').forEach(pane => {
                 pane.classList.add('hidden');

@@ -65,6 +65,34 @@
         document.addEventListener('DOMContentLoaded', loadEventList);
 
         /**
+         * Parses an event date stored as "MM-DD-YYYY" (or ISO "YYYY-MM-DD") into a UTC Date.
+         * Returns null if the string is not a valid date.
+         */
+        function parseEventDate(str) {
+            if (typeof str !== 'string') return null;
+            let y, m, d;
+            let parts = str.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+            if (parts) {
+                [m, d, y] = parts.slice(1).map(Number);
+            } else if ((parts = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) {
+                [y, m, d] = parts.slice(1).map(Number);
+            } else {
+                return null;
+            }
+            const date = new Date(Date.UTC(y, m - 1, d));
+            // Reject overflowed values such as month 13 or day 32
+            if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+            return date;
+        }
+
+        /** Formats an event date for display, falling back to the raw string. */
+        function formatEventDate(str) {
+            const date = parseEventDate(str);
+            if (!date) return str || 'Date unknown';
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+        }
+
+        /**
          * Fetches a manifest of event IDs, then fetches details for each event,
          * sorts them by date, and renders them on the page.
          */
@@ -82,14 +110,30 @@
                     return;
                 }
 
-                // 2. Fetch details for each event in parallel
-                const eventPromises = eventIds.map(id => 
-                    fetch(`./events/${id}/event_data.json`).then(res => res.json())
-                );
-                const events = await Promise.all(eventPromises);
+                // 2. Fetch details for each event in parallel.
+                // An event that fails to load is skipped so it cannot take down the whole list.
+                const results = await Promise.all(eventIds.map(async id => {
+                    try {
+                        const res = await fetch(`./events/${id}/event_data.json`);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        return await res.json();
+                    } catch (err) {
+                        console.warn(`Skipping event "${id}":`, err);
+                        return null;
+                    }
+                }));
+                const events = results.filter(Boolean);
 
-                // 3. Sort events by date (newest first)
-                events.sort((a, b) => new Date(b.date) - new Date(a.date));
+                if (events.length === 0) {
+                    throw new Error('No events could be loaded.');
+                }
+
+                // 3. Sort events by date (newest first); events with unreadable dates go last
+                const sortKey = event => {
+                    const d = parseEventDate(event.date);
+                    return d ? d.getTime() : -Infinity;
+                };
+                events.sort((a, b) => sortKey(b) - sortKey(a));
 
                 // 4. Clear loading message and render events
                 eventListContainer.innerHTML = '';
@@ -105,7 +149,7 @@
                                 <h2 class="text-xl font-bold text-gray-800 mt-1">${event.event_name}</h2>
                             </div>
                             <div class="text-right flex-shrink-0 ml-4">
-                                <p class="text-sm font-medium text-gray-700">${new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+                                <p class="text-sm font-medium text-gray-700">${formatEventDate(event.date)}</p>
                                 <p class="text-xs text-gray-500">${event.location}</p>
                             </div>
                         </div>
