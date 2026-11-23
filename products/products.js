@@ -6,9 +6,7 @@ let products = [
         price: "$40.00",
         // buy: `<strong style="color: red">Out of stock.</strong><br/>`,
         //<option value="NoU2"> NoU2 $35.00 USD </option>
-        buy: `<strong style="background-color: #fff176; padding: 2px 6px;">Backordered. Orders are expected, but not guaranteed, to ship 11/20.</strong><br/>
-        <br/>
-        <form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+        buy: `<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
         <input type="hidden" name="cmd" value="_s-xclick">
         <input type="hidden" name="hosted_button_id" value="MKYV4CPE43URU">
         <input type="hidden" name="currency_code" value="USD" />
@@ -80,8 +78,7 @@ let products = [
         image: "nou3-1.jpg",
         price: "$24.99",
         // buy: `<strong style="color: red">Out of stock.</strong><br/>`,
-        buy: `<strong style="background-color: #fff176; padding: 2px 6px;">Backordered. Orders are expected, but not guaranteed, to ship 11/20.</strong><br/>
-        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        buy: `<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
         <input type="hidden" name="cmd" value="_s-xclick" />
         <input type="hidden" name="hosted_button_id" value="QSEZ9DXZAXF6C" />
         <input type="hidden" name="currency_code" value="USD" />
