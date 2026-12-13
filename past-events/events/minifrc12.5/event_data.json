@@ -34,7 +34,7 @@
     {"rank": 24, "team_number": "81", "name": "beepo", "record": "2-4-0", "ranked_points": 7},
     {"rank": 25, "team_number": "136", "name": "F-prime", "record": "2-4-0", "ranked_points": 6},
     {"rank": 26, "team_number": "122", "name": "TOAST", "record": "2-4-0", "ranked_points": 6},
-    {"rank": 27, "team_number": "116", "name": "Operation MkLaren", "record": "0-6-0", "ranked_points": 0}
+    {"rank": 27, "team_number": "116", "name": "Astra", "record": "0-6-0", "ranked_points": 0}
   ],
   "matches": [
     {"match_id": "Q1", "time": "2026-12-12T11:03:00", "video_link": null, "red_alliance": ["81", "99", "74"], "blue_alliance": ["78", "59", "127"], "score_red": 18, "score_blue": 115},
@@ -82,5 +82,18 @@
   ],
   "media_gallery": [
     {"type": "youtube", "url": "https://youtu.be/oui1qLxniew", "title": "MiniFRC 12.5 Livestream"}
+  ],
+  "awards_html": [
+    "<div class=\"bg-white card rounded-xl p-8\">",
+    "    <h2 class=\"text-2xl font-bold text-gray-800 mb-6 text-center\">Event Awards</h2>",
+    "    <div class=\"space-y-6 max-w-3xl mx-auto\">",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">BYTE AWARD</h3><p class=\"text-gray-700\">– 50% Off Bots (59)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">COMPLEXITY AWARD</h3><p class=\"text-gray-700\">– Squidiglets (49)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">JUDGES AWARD</h3><p class=\"text-gray-700\">– Impulsǒr (141)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">ROBOT REVEAL</h3><p class=\"text-gray-700\">– Pink Fluffy Unicorns (83)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">The Engineering Inspiration Award</h3><p class=\"text-gray-700\">– Cobra In A Box (39)</p></div>",
+    "        <div><h3 class=\"text-lg font-semibold accent-text\">MEMEPACT</h3><p class=\"text-gray-700\">– Astra (116)</p></div>",
+    "    </div>",
+    "</div>"
   ]
 }
