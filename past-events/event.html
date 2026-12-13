@@ -394,9 +394,18 @@
                     let outcomeColorClass = '';
 
                     if (typeof match.score_red !== 'number' || typeof match.score_blue !== 'number') {
-                        // Score was not recorded, so the outcome is unknown rather than a tie
-                        outcomeText = UNKNOWN;
-                        outcomeColorClass = 'text-gray-400';
+                        // Score was not recorded: use an explicit "winner" ("red"/"blue") if the
+                        // data has one, otherwise the outcome is unknown rather than a tie
+                        if (match.winner === 'red') {
+                            outcomeText = 'Red Win';
+                            outcomeColorClass = 'text-red-600';
+                        } else if (match.winner === 'blue') {
+                            outcomeText = 'Blue Win';
+                            outcomeColorClass = 'text-blue-600';
+                        } else {
+                            outcomeText = UNKNOWN;
+                            outcomeColorClass = 'text-gray-400';
+                        }
                     } else if (match.score_red > match.score_blue) {
                         outcomeText = 'Red Win';
                         outcomeColorClass = 'text-red-600';
