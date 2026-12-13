@@ -29,6 +29,14 @@
         #image-modal { transition: opacity 0.2s ease-in-out; }
         .robot-image-thumbnail { cursor: pointer; }
 
+        /* Keep very long robot names from stretching the rankings table: cap the width,
+           clip to three lines, and show the full name on hover (or tap, via .expanded) */
+        .robot-name {
+            min-width: 14rem; max-width: 28rem; margin: 0 auto; overflow-wrap: anywhere;
+            display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+        }
+        .robot-name:hover, .robot-name.expanded { display: block; overflow: visible; }
+
         /* Media Gallery Styles */
         .media-grid {
             display: grid;
@@ -286,7 +294,14 @@
                     teamCell.textContent = robot.team_number;
                     const nameCell = row.insertCell();
                     nameCell.className = 'px-6 py-4 text-center';
-                    nameCell.textContent = robot.name;
+                    // Wrap the name in a width-capped block so a very long name wraps
+                    // (even mid-word) instead of stretching the table
+                    const nameText = document.createElement('div');
+                    nameText.className = 'robot-name';
+                    nameText.textContent = robot.name;
+                    // Touch screens have no hover, so a tap toggles the full name
+                    nameText.onclick = () => nameText.classList.toggle('expanded');
+                    nameCell.appendChild(nameText);
 
                     const recordCell = row.insertCell();
                     recordCell.className = 'px-6 py-4 text-center';
