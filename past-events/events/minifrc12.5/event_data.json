@@ -9,13 +9,13 @@
   },
   "teams": [
     {"rank": 1, "team_number": "59", "name": "50% Off Bots", "record": "6-0-0", "ranked_points": 28},
-    {"rank": 2, "team_number": "83", "name": "The Pink Fluffy Unicorns", "record": "6-0-0", "ranked_points": 25},
+    {"rank": 2, "team_number": "83", "name": "Pink Fluffy Unicorns", "record": "6-0-0", "ranked_points": 25},
     {"rank": 3, "team_number": "73", "name": "Mildstang", "record": "5-1-0", "ranked_points": 17},
     {"rank": 4, "team_number": "138", "name": "Wait is there a limit to the length of the name or does it just let you keep on typing until you can’t think of anything else Lynk’s coleslaw recipe is shredded green cabbage, Duke’s mayo, a little salt and pepper, a little apple cider vinegar, and a little yellow mustard. Did you know that BoGo Bots are sponsored by Buffalo Wild Wings and if you eat at the Porter's Neck, NC, location on a Monday night 10% of your bill goes towards their robotics team budget? I'll donate 5 dollars for this to be said every match. AkA WITALTTLOTNODIJLYKOTUYCTOAELCRISGCDMALSAPALACVAALYMDYKTBBASBBWWAIYEATPNNLOAMN1OYBGTTRTBID5DFTTBSEM", "record": "5-1-0", "ranked_points": 16},
-    {"rank": 5, "team_number": "96", "name": "Robo Bulls", "record": "4-2-0", "ranked_points": 15},
+    {"rank": 5, "team_number": "96", "name": "RoboBulls", "record": "4-2-0", "ranked_points": 15},
     {"rank": 6, "team_number": "93", "name": "Taterbots", "record": "4-2-0", "ranked_points": 15},
     {"rank": 7, "team_number": "40", "name": "Midtown", "record": "3-3-0", "ranked_points": 14},
-    {"rank": 8, "team_number": "108", "name": "OODAn", "record": "4-2-0", "ranked_points": 13},
+    {"rank": 8, "team_number": "108", "name": "OODA-N", "record": "4-2-0", "ranked_points": 13},
     {"rank": 9, "team_number": "74", "name": "Orange Opps", "record": "3-3-0", "ranked_points": 12},
     {"rank": 10, "team_number": "134", "name": "Singularity", "record": "3-3-0", "ranked_points": 12},
     {"rank": 11, "team_number": "135", "name": "Team Gurren", "record": "3-3-0", "ranked_points": 12},
@@ -23,12 +23,12 @@
     {"rank": 13, "team_number": "141", "name": "Impulsǒr", "record": "3-3-0", "ranked_points": 11},
     {"rank": 14, "team_number": "133", "name": "RSKYbusiness", "record": "3-3-0", "ranked_points": 11},
     {"rank": 15, "team_number": "49", "name": "Squidiglets", "record": "3-3-0", "ranked_points": 11},
-    {"rank": 16, "team_number": "39", "name": "Cobra In A Box", "record": "3-3-0", "ranked_points": 11},
+    {"rank": 16, "team_number": "39", "name": "Cobra in a Box", "record": "3-3-0", "ranked_points": 11},
     {"rank": 17, "team_number": "183", "name": "Pink Fluffy Minicorns", "record": "2-4-0", "ranked_points": 10},
     {"rank": 18, "team_number": "127", "name": "StarryBotz", "record": "2-4-0", "ranked_points": 10},
     {"rank": 19, "team_number": "84", "name": "Screwdriving", "record": "2-4-0", "ranked_points": 9},
     {"rank": 20, "team_number": "78", "name": "Bearly Metal", "record": "2-4-0", "ranked_points": 8},
-    {"rank": 21, "team_number": "99", "name": "MuggShot", "record": "2-4-0", "ranked_points": 8},
+    {"rank": 21, "team_number": "99", "name": "Muggshot", "record": "2-4-0", "ranked_points": 8},
     {"rank": 22, "team_number": "104", "name": "Vertakt", "record": "2-4-0", "ranked_points": 7},
     {"rank": 23, "team_number": "121", "name": "Horizon Edge", "record": "2-4-0", "ranked_points": 7},
     {"rank": 24, "team_number": "81", "name": "beepo", "record": "2-4-0", "ranked_points": 7},
@@ -81,7 +81,7 @@
     {"match_id": "F2", "time": "2026-12-12T18:37:00", "video_link": null, "red_alliance": ["A2", "83", "40", "121"], "blue_alliance": ["A6", "108", "141", "136"], "score_red": 156, "score_blue": 66}
   ],
   "media_gallery": [
-    {"type": "youtube", "url": "https://youtu.be/MtghSUP4BBk", "title": "83 - The Pink Fluffy Unicorns Reveal (Archangel)"},
+    {"type": "youtube", "url": "https://youtu.be/MtghSUP4BBk", "title": "83 - Pink Fluffy Unicorns Reveal (Archangel)"},
     {"type": "youtube", "url": "https://youtu.be/oui1qLxniew", "title": "MiniFRC 12.5 Livestream"}
   ],
   "awards_html": [
